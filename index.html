@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dannah 💖</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #ffd1dc, #ffb347);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  margin-top: 50px;
+}
+
+#buttons {
+  margin-top: 40px;
+  position: relative;
+  height: 150px;
+}
+
+button {
+  font-size: 22px;
+  padding: 14px 32px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 70px;
+}
+
+.hidden {
+  display: none;
+}
+
+.scene {
+  font-size: 80px;
+  margin-top: 30px;
+  animation: dance 1.2s infinite alternate;
+}
+
+@keyframes dance {
+  from { transform: rotate(-5deg) translateY(0); }
+  to { transform: rotate(5deg) translateY(-10px); }
+}
+
+.gifts {
+  font-size: 40px;
+  margin-top: 15px;
+}
+
+.hearts {
+  position: fixed;
+  top: -10px;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+#musicBtn {
+  margin-top: 20px;
+  background: #ff8fab;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Dannah, will you be my Valentine? 💖</h1>
+
+<div id="buttons">
+  <button id="yes">YES 💘</button>
+  <button id="no">no</button>
+</div>
+
+<button id="musicBtn">▶ Tap to play music 🎶</button>
+
+<div id="result" class="hidden">
+  <h2>Thank you for choosing me.</h2>
+  <p>
+    You just made the happiest boy in Oslo.<br><br>
+    So it’s official – you’re my Valentine, today and always.<br><br>
+    And I can’t wait to celebrate properly when distance isn’t in the way.<br><br>
+    <strong>On Saturday, the 14th of February, let’s have a date. It’s on me.</strong>
+  </p>
+
+  <div class="scene">🦁💃 🦭💃</div>
+  <div class="gifts">🌸 🍵 💋</div>
+
+  <p><em>« Je t’aime, mon petit bébé d’amour »</em></p>
+
+  <p>
+    We’ve officially been together for
+    <strong><span id="daysTogether"></span> days</strong> 💞
+  </p>
+
+  <p>— Joseph</p>
+</div>
+
+<!-- YouTube Player (hidden) -->
+<iframe id="player" width="0" height="0"
+src="https://www.youtube.com/embed/9GkVhgIeGJQ?enablejsapi=1"
+allow="autoplay">
+</iframe>
+
+<script>
+/* NO button runs away */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 80 + "px";
+});
+
+/* YES button */
+document.getElementById("yes").addEventListener("click", () => {
+  document.getElementById("result").classList.remove("hidden");
+  confetti();
+});
+
+/* Confetti hearts */
+function confetti() {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement("div");
+    heart.className = "hearts";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 30 + 20 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+
+/* Days together — auto-updates forever */
+const startDate = new Date("2024-07-01T00:00:00");
+const today = new Date();
+const days = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+document.getElementById("daysTogether").textContent = days;
+
+/* Music play (iPhone-safe) */
+document.getElementById("musicBtn").addEventListener("click", () => {
+  const iframe = document.getElementById("player");
+  iframe.src += "&autoplay=1&loop=1&playlist=9GkVhgIeGJQ";
+  document.getElementById("musicBtn").style.display = "none";
+});
+</script>
+
+</body>
+</html>
